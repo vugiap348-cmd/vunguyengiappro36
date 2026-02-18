@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm Tra Lịch Sử Việt Nam - Đề Số 37</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .timer-bar {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .timer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #495057;
+        }
+
+        .timer-icon {
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .timer-value {
+            font-size: 24px;
+            color: #667eea;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-value.warning {
+            color: #ff6b6b;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .progress-info {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .progress-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        .progress-item .badge {
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section-title {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            margin: 30px -30px 20px -30px;
+            border-left: 5px solid #667eea;
+            font-size: 20px;
+            font-weight: bold;
+            color: #495057;
+        }
+
+        .question {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .question:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+        }
+
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            background: #667eea;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            min-width: 45px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .question-text {
+            flex: 1;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #212529;
+        }
+
+        .document-text {
+            background: white;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            font-style: italic;
+            color: #495057;
+            border-radius: 0 8px 8px 0;
+            line-height: 1.8;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #f0f3ff;
+        }
+
+        .option.correct {
+            border-color: #51cf66;
+            background: #f0fdf4;
+        }
+
+        .option.incorrect {
+            border-color: #ff6b6b;
+            background: #fff5f5;
+        }
+
+        .submit-section {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            margin: 30px -30px -30px -30px;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .submit-btn:disabled {
+            background: #adb5bd;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .result-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .result-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-size: 28px;
+            color: #212529;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .result-score {
+            font-size: 48px;
+            color: #667eea;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .result-details {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        .result-value {
+            font-weight: bold;
+            color: #212529;
+        }
+
+        .result-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .result-btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .view-answers-btn {
+            background: #667eea;
+            color: white;
+        }
+
+        .view-answers-btn:hover {
+            background: #5568d3;
+        }
+
+        .retry-btn {
+            background: #f8f9fa;
+            color: #495057;
+            border: 2px solid #dee2e6;
+        }
+
+        .retry-btn:hover {
+            background: #e9ecef;
+        }
+
+        .answer-key {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 3px solid #667eea;
+        }
+
+        .answer-key-title {
+            text-align: center;
+            font-size: 24px;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .explanation {
+            background: #f0f3ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .explanation-title {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .timer-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .progress-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .section-title {
+                margin: 20px -20px 15px -20px;
+                font-size: 18px;
+            }
+
+            .question {
+                padding: 15px;
+            }
+
+            .result-content {
+                padding: 30px 20px;
+            }
+
+            .result-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>KIỂM TRA LỊCH SỬ VIỆT NAM</h1>
+            <p>ĐỀ SỐ 37 - Thời gian: 45 phút</p>
+        </div>
+
+        <div class="timer-bar">
+            <div class="timer">
+                <div class="timer-icon">⏱</div>
+                <span>Thời gian còn lại:</span>
+                <span class="timer-value" id="timer">45:00</span>
+            </div>
+            <div class="progress-info">
+                <div class="progress-item">
+                    <span>Đã làm:</span>
+                    <span class="badge" id="answered">0/28</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content" id="examContent">
+            <!-- Nội dung sẽ được tạo bởi JavaScript -->
+        </div>
+
+        <div class="submit-section">
+            <button class="submit-btn" id="submitBtn" onclick="submitExam()">
+                NỘP BÀI
+            </button>
+        </div>
+    </div>
+
+    <div class="result-modal" id="resultModal">
+        <div class="result-content">
+            <div class="result-icon" id="resultIcon">🎉</div>
+            <div class="result-title" id="resultTitle">Kết quả bài kiểm tra</div>
+            <div class="result-score" id="resultScore">0/10</div>
+            <div class="result-details">
+                <div class="result-row">
+                    <span class="result-label">Tổng số câu:</span>
+                    <span class="result-value">28 câu</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Số câu đúng:</span>
+                    <span class="result-value" id="correctCount">0</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Số câu sai:</span>
+                    <span class="result-value" id="incorrectCount">0</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Thời gian làm bài:</span>
+                    <span class="result-value" id="timeSpent">00:00</span>
+                </div>
+            </div>
+            <div class="result-buttons">
+                <button class="result-btn view-answers-btn" onclick="viewAnswers()">
+                    XEM ĐÁP ÁN
+                </button>
+                <button class="result-btn retry-btn" onclick="retryExam()">
+                    LÀM LẠI
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dữ liệu câu hỏi PHẦN 1
+        const part1Questions = [
+            {
+                id: 1,
+                question: "Nội dung nào sau đây phản ánh đúng đóng góp to lớn của vua Minh Mạng (1820 – 1840) đối với lịch sử dân tộc Việt Nam?",
+                options: [
+                    "Thực thi chủ quyền đối với Hoàng Sa",
+                    "Đánh bại sự xâm lược của người Pháp.",
+                    "Tạo điều kiện cho chữ Nôm phát triển.",
+                    "Cho xây mới hoàng thành Thăng Long."
+                ],
+                correct: 0
+            },
+            {
+                id: 2,
+                question: "Nội dung nào sau đây phản ánh đúng nguyên nhân năm 1988, Trung Quốc đã đánh chiếm thành công đảo Gạc Ma của nước Cộng hòa xã hội chủ nghĩa Việt Nam?",
+                options: [
+                    "Tương quan lực lượng vượt trội.",
+                    "Việt Nam không phòng thủ Gạc Ma.",
+                    "Mỹ ủng hộ Trung Quốc tấn công.",
+                    "Việt Nam đang bị bao vây, cô lập."
+                ],
+                correct: 0
+            },
+            {
+                id: 3,
+                question: "Nội dung nào sau đây phản ánh đúng đặc điểm của bộ máy nhà nước thời Lê sơ sau những chính sách cải cách của vua Lê Thánh Tông?",
+                options: [
+                    "Đất nước chia thành 30 tỉnh và một phủ.",
+                    "Quyền lực tập trung tuyệt đối vào tay vua.",
+                    "Hoàng đế đã là người đứng đầu đất nước.",
+                    "Quyền lực của quan địa phương tăng lên."
+                ],
+                correct: 1
+            },
+            {
+                id: 4,
+                question: "Văn bản quy phạm pháp luật nào sau đây khẳng định chủ quyền của nước Cộng hòa xã hội chủ nghĩa Việt Nam đối với quần đảo Hoàng Sa, Trường Sa?",
+                options: [
+                    "Luật hôn nhân gia đình.",
+                    "Luật tố tụng hình sự.",
+                    "Luật Lao động.",
+                    "Luật biên giới quốc gia."
+                ],
+                correct: 3
+            },
+            {
+                id: 5,
+                question: "Sau khi Chiến tranh lạnh hoàn toàn kết thúc (1991) thế giới phát triển theo xu thế nào sau đây?",
+                options: [
+                    "Chạy đua vũ trang giữa các cường quốc.",
+                    "Xây dựng sức mạnh quốc gia tổng hợp.",
+                    "Lấy phát triển công nghệ làm trọng tâm.",
+                    "Thành lập các tổ chức liên kết khu vực."
+                ],
+                correct: 1
+            },
+            {
+                id: 6,
+                question: "Cơ quan nào sau đây của Liên hợp quốc chịu trách nhiệm chính trong việc duy trì hòa bình và an ninh thế giới?",
+                options: [
+                    "Hội đồng Bảo an.",
+                    "Ban thư ký.",
+                    "Hội đồng quản thác.",
+                    "Tòa án Quốc tế."
+                ],
+                correct: 0
+            },
+            {
+                id: 7,
+                question: "Nội dung nào sau đây khẳng định sự đúng đắn của công cuộc Đổi mới đất nước do Đảng Cộng sản Việt Nam lãnh đạo từ năm 1986 đến nay?",
+                options: [
+                    "Đã là thành viên của tổ chức Liên Hợp quốc.",
+                    "Đã hoàn thành công nghiệp hóa, hiện đại hóa.",
+                    "Đời sống nhân dân được nâng cao về mọi mặt.",
+                    "Trở thành nước có thu nhập cao của thế giới."
+                ],
+                correct: 2
+            },
+            {
+                id: 8,
+                question: "Nội dung nào sau đây phản ánh đúng biện pháp của Đảng Cộng sản Việt Nam đã thực hiện để đưa Việt Nam thoát khỏi tình trạng khủng hoảng về kinh tế - xã hội?",
+                options: [
+                    "Tiến hành tập thể hóa nông nghiệp.",
+                    "Gia nhập hội đồng tương trợ kinh tế.",
+                    "Tiến hành quá trình đổi mới đất nước.",
+                    "Tăng cường sự hợp tác với Liên Xô."
+                ],
+                correct: 2
+            },
+            {
+                id: 9,
+                question: "Sự hợp tác có hiệu quả của tổ chức nào sau đây đã thúc đẩy, cổ vũ các nước Đông Nam Á tìm cách liên kết với nhau?",
+                options: [
+                    "Diễn đàn hợp tác kinh tế Á - Âu.",
+                    "Diễn đàn kinh tế Thái Bình Dương.",
+                    "Hội đồng tương trợ kinh tế SEV.",
+                    "Cộng đồng kinh tế Châu Âu (EEC)."
+                ],
+                correct: 3
+            },
+            {
+                id: 10,
+                question: "Nội dung nào sau đây phản ánh đúng nguyên nhân mối quan hệ giữa ASEAN và Việt Nam có những nét khởi sắc?",
+                options: [
+                    "Liên Xô và Mỹ kết thúc chiến tranh lạnh.",
+                    "Xu thế đa cực đang dần được hình thành.",
+                    "Vấn đề Campuchia đã được giải quyết.",
+                    "Tác động tích cực của xu thế toàn cầu hóa."
+                ],
+                correct: 2
+            },
+            {
+                id: 11,
+                question: "Nội dung nào sau đây phản ánh đúng hoạt động đối ngoại của Việt Nam đối Trung Quốc trong giai đoạn 1975-1985?",
+                options: [
+                    "Đàm phán giải quyết xung đột biên giới, lãnh thổ, lãnh hải.",
+                    "Phân chia phạm vi ảnh hưởng ở những khu vực tranh chấp.",
+                    "Hợp tác xây dựng căn cứ quân sự chung ở khu vực biên giới.",
+                    "Liên minh kinh tế, quân sự để giải quyết khó khăn chung."
+                ],
+                correct: 0
+            },
+            {
+                id: 12,
+                question: "Nội dung nào sau đây phản ánh đúng thái độ của Việt Nam trong quan hệ đối ngoại với Trung Quốc?",
+                options: [
+                    "Nhân nhượng một số quyền lợi trên ở biên giới.",
+                    "Kiên quyết bảo vệ toàn vẹn chủ quyền Quốc gia.",
+                    "Thường xuyên dùng vũ lực để đối phó trên biển.",
+                    "Nhân nhượng một số quyền lợi trên vùng biển."
+                ],
+                correct: 1
+            },
+            {
+                id: 13,
+                question: "Nội dung nào sau đây phản ánh không đúng lập trường của Việt Nam trong quan hệ đối ngoại với các nước Đông Nam Á trong giai đoạn 1975-1985?",
+                options: [
+                    "Tăng cường liên minh quân sự với các nước Đông Nam Á.",
+                    "Không ngừng củng cố quan hệ với ba nước Đông Dương.",
+                    "Thúc đẩy đối thoại với các quốc gia khu vực Đông Nam Á.",
+                    "Thiết lập ngoại giao với các nước thành viên ASEAN."
+                ],
+                correct: 0
+            },
+            {
+                id: 14,
+                question: "Mục đích của Bộ Chính trị Ban Chấp hành Trung ương Đảng Cộng sản Việt Nam khi ban hành Chỉ thị số 06-CT/TW, tổ chức cuộc vận động \"Học tập và làm theo tấm gương đạo đức Hồ Chí Minh\"?",
+                options: [
+                    "Thúc đẩy nền kinh tế thị trường nhanh chóng phát triển.",
+                    "Xây dựng cơ sở hạ tầng giao thông đồng bộ và hiện đại.",
+                    "Cải thiện hệ thống giáo dục và đào tạo, nâng cao dân trí.",
+                    "Nâng cao chất lượng của công tác xây dựng chính quyền."
+                ],
+                correct: 3
+            },
+            {
+                id: 15,
+                question: "Nội dung nào sau đây đánh giá không đúng vai trò của Nguyễn Ái Quốc đối với cách mạng Việt Nam trong những năm 1919-1945?",
+                options: [
+                    "Tạo những chuyển biến về kinh tế để tiếp thu tư tưởng cứu nước mới.",
+                    "Tìm ra con đường cứu nước đúng đắn cho dân tộc theo xu hướng vô sản.",
+                    "Đưa cách mạng Việt Nam trở thành một bộ phận cách mạng thế giới.",
+                    "Chuẩn bị tư tưởng, chính trị cho sự ra đời của Đảng cộng sản ở Việt Nam."
+                ],
+                correct: 0
+            },
+            {
+                id: 16,
+                question: "Nội dung nào sau đây thể hiện đúng biện pháp của Chủ tịch Hồ Chí Minh đề ra để giải quyết nạn dốt sau cách mạng tháng Tám năm 1945?",
+                options: [
+                    "Ký sắc lệnh thành lập Nha bình dân học vụ.",
+                    "Kêu gọi nhân dân ủng hộ Tuần lễ vàng.",
+                    "Kêu gọi nhân dân \"Nhường cơm sẻ áo\".",
+                    "Gửi lời kêu gọi quốc dân đi bỏ phiếu."
+                ],
+                correct: 0
+            },
+            {
+                id: 17,
+                question: "Lực lượng quân Đồng minh kéo vào Việt Nam để tước khi giới quân Nhật cuối năm 1945 gồm có",
+                options: [
+                    "quân Anh và quân Trung Hoa Dân quốc.",
+                    "quân Pháp và quân Trung Hoa Dân quốc.",
+                    "quân Mỹ và quân Trung Hoa Dân quốc.",
+                    "Quân Đức và quân Trung Hoa Dân quốc."
+                ],
+                correct: 0
+            },
+            {
+                id: 18,
+                question: "Các lực lượng Đồng minh vào Việt Nam sau cách mạng tháng Tám năm 1945 đều có điểm chung nào sau đây?",
+                options: [
+                    "Hỗ trợ thực dân Pháp trở lại xâm lược Việt Nam.",
+                    "Thiết lập lại sự thống trị của triều đình Nguyễn.",
+                    "Đều có âm mưu chống phá cách mạng Việt Nam.",
+                    "Đều dùng vũ lực để trấn áp cách mạng Việt Nam."
+                ],
+                correct: 2
+            },
+            {
+                id: 19,
+                question: "Tư liệu đề cập đến phong trào nào sau đây xuất hiện trong cuộc kháng chiến chống Mỹ của nhân dân Việt Nam?",
+                document: "\"Tôi rất sung sướng được gặp các cô, các chú đông đủ như hôm nay. Tôi xin gửi đến các cô, các chú lời chào và lời hỏi thăm thân ái của Trung ương Đảng và Chính phủ. Trong lúc này, đồng bào miền Nam ta đang đi từ thắng lợi này sang thắng lợi khác. Tôi đề nghị chúng ta hoan hô đồng bào miền Nam anh hùng. Trong phong trào chống Mỹ, cứu nước sôi nổi ở miền Bắc, quân và dân ta có những thắng lợi đáng khen. Hiện nay, có gần 850 máy bay Mỹ bị bắn rơi. Trong phong trào thi đua chống Mỹ, cứu nước, công nhân có cuộc vận động \"Ba xây, ba chống\", nông dân có cuộc vận động \"Cải tiến quản lý hợp tác xã, cải tiến kỹ thuật\", phụ nữ có phong trào \"Ba đảm đang\", thanh niên có phong trào \"Ba sẵn sàng\", phụ lão ở một số nơi có phong trào \"Bạch đầu quân\". Những cuộc vận động ấy, nảy nở nhiều con người mới rất anh hùng. Anh chị em trí thức ta cũng nên có cuộc vận động để góp phần vào phong trào chung đó.\"\n(Hồ Chí Minh Toàn tập: tập 15, NXB Chính trị Quốc gia, Hà Nội, 2011, trang 9)",
+                options: [
+                    "Phong trào thi đua yêu nước.",
+                    "Phá kho thóc giải quyết nạn đói.",
+                    "Phong trào Bình dân học vụ.",
+                    "Phong trào Xô viết Nghệ Tĩnh."
+                ],
+                correct: 0
+            },
+            {
+                id: 20,
+                question: "Trong tư liệu, Chủ tịch Hồ Chí Minh nói \"Hiện nay, có gần 850 máy bay Mỹ bị bắn rơi\". Nội dung đó liên quan đến sự kiện lịch sử nào sau đây?",
+                document: "\"Tôi rất sung sướng được gặp các cô, các chú đông đủ như hôm nay. Tôi xin gửi đến các cô, các chú lời chào và lời hỏi thăm thân ái của Trung ương Đảng và Chính phủ. Trong lúc này, đồng bào miền Nam ta đang đi từ thắng lợi này sang thắng lợi khác. Tôi đề nghị chúng ta hoan hô đồng bào miền Nam anh hùng. Trong phong trào chống Mỹ, cứu nước sôi nổi ở miền Bắc, quân và dân ta có những thắng lợi đáng khen. Hiện nay, có gần 850 máy bay Mỹ bị bắn rơi. Trong phong trào thi đua chống Mỹ, cứu nước, công nhân có cuộc vận động \"Ba xây, ba chống\", nông dân có cuộc vận động \"Cải tiến quản lý hợp tác xã, cải tiến kỹ thuật\", phụ nữ có phong trào \"Ba đảm đang\", thanh niên có phong trào \"Ba sẵn sàng\", phụ lão ở một số nơi có phong trào \"Bạch đầu quân\". Những cuộc vận động ấy, nảy nở nhiều con người mới rất anh hùng. Anh chị em trí thức ta cũng nên có cuộc vận động để góp phần vào phong trào chung đó.\"\n(Hồ Chí Minh Toàn tập: tập 15, NXB Chính trị Quốc gia, Hà Nội, 2011, trang 9)",
+                options: [
+                    "Miền Bắc chi viện cho miền Nam kháng chiến.",
+                    "Miền Bắc chiến đấu chống chiến tranh phá hoại.",
+                    "Miền Nam đánh bại chiến tranh đặc biệt của Mỹ.",
+                    "Nhân dân hai miền chiến đấu chống Mỹ cứu nước."
+                ],
+                correct: 1
+            },
+            {
+                id: 21,
+                question: "Đánh giá nào sau đây là đúng về phong trào thi đua yêu nước trong các cuộc kháng chiến chống ngoại xâm 1945 – 1975?",
+                document: "\"Tôi rất sung sướng được gặp các cô, các chú đông đủ như hôm nay. Tôi xin gửi đến các cô, các chú lời chào và lời hỏi thăm thân ái của Trung ương Đảng và Chính phủ. Trong lúc này, đồng bào miền Nam ta đang đi từ thắng lợi này sang thắng lợi khác. Tôi đề nghị chúng ta hoan hô đồng bào miền Nam anh hùng. Trong phong trào chống Mỹ, cứu nước sôi nổi ở miền Bắc, quân và dân ta có những thắng lợi đáng khen. Hiện nay, có gần 850 máy bay Mỹ bị bắn rơi. Trong phong trào thi đua chống Mỹ, cứu nước, công nhân có cuộc vận động \"Ba xây, ba chống\", nông dân có cuộc vận động \"Cải tiến quản lý hợp tác xã, cải tiến kỹ thuật\", phụ nữ có phong trào \"Ba đảm đang\", thanh niên có phong trào \"Ba sẵn sàng\", phụ lão ở một số nơi có phong trào \"Bạch đầu quân\". Những cuộc vận động ấy, nảy nở nhiều con người mới rất anh hùng. Anh chị em trí thức ta cũng nên có cuộc vận động để góp phần vào phong trào chung đó.\"\n(Hồ Chí Minh Toàn tập: tập 15, NXB Chính trị Quốc gia, Hà Nội, 2011, trang 9)",
+                options: [
+                    "Thi đua yêu nước là mặt trận quyết định thắng lợi của cách mạng.",
+                    "Phong trào thi đua yêu nước chỉ diễn ra ở hậu phương kháng chiến.",
+                    "Thi đua yêu nước đã phát huy sức mạnh và truyền thống dân tộc.",
+                    "Phong trào thi đua yêu nước diễn ra chủ yếu trên mặt trận quân sự."
+                ],
+                correct: 2
+            },
+            {
+                id: 22,
+                question: "Nhận định nào sau đây là thách thức đối với các nước đang phát triển trong xu thế đa cực?",
+                options: [
+                    "Vấn đề an ninh phi truyền thống ngày càng trở nên nghiêm trọng.",
+                    "Giảm sự phục tùng của các nước đối với các cường quốc lớn.",
+                    "Tăng cường xu thế hòa bình, hợp tác và phát triển trên thế giới.",
+                    "Trào lưu dân túy, xu hướng bảo hộ có chiều hướng giảm nhanh."
+                ],
+                correct: 0
+            },
+            {
+                id: 23,
+                question: "Nhận định nào sau đây phản ánh đúng chủ trương nhất quán của Đảng Cộng sản Việt Nam trong hoạt động đối ngoại hiện nay?",
+                options: [
+                    "Độc lập, tự chủ, hòa bình, hữu nghị, hợp tác và phát triển.",
+                    "Hòa bình, dân chủ, hữu nghị và hợp tác cùng phát triển.",
+                    "Bình đẳng, tôn trọng, tự chủ và hợp tác cùng nhau tiến bộ.",
+                    "Tự chủ, tự cường, bình đẳng, hợp tác, dân chủ và tiến bộ."
+                ],
+                correct: 0
+            },
+            {
+                id: 24,
+                question: "Nhận định nào sau đây phản ánh đúng về những đóng góp to lớn của Chủ tịch Hồ Chí Minh đối với Việt Nam và thế giới?",
+                options: [
+                    "Sự kết tinh của truyền thống văn hóa Việt Nam và tinh hoa văn hóa nhân loại.",
+                    "Hồ Chí Minh là nhà khoa học lỗi lạc được cả thế giới ghi nhận và tôn vinh.",
+                    "Hồ Chí Minh là nhà hoạt động chính trị xuất sắc thế giới trong thế kỉ XX.",
+                    "Hồ Chí Minh là nhà sáng lập nhiều tổ chức liên kết quốc tế và khu vực."
+                ],
+                correct: 0
+            }
+        ];
+
+        // Dữ liệu câu hỏi PHẦN 2
+        const part2Questions = [
+            {
+                id: 1,
+                question: "Cho những thông tin trong bảng sau đây:",
+                document: "Thời gian\tHoạt động\n1960\tĐồng Khởi thắng lợi, đánh bại chiến tranh đơn phương của Mỹ.\n1964\tChiến thắng Bình Giã, làm phá sản cơ bản chiến tranh đặc biệt của Mỹ.\n1968\tThắng lợi Mậu Thân, đánh bại chiến tranh cục bộ của Mỹ.\n1972\tCuộc tiến công chiến lược thắng lợi, làm phá sản cơ bản Việt Nam hóa chiến tranh của Mỹ.\n1975\tThắng lợi của cuộc Tổng tiến công và nổi dậy xuân 1975 giải phóng miền Nam, thống nhất đất nước.",
+                subQuestions: [
+                    {
+                        id: "a",
+                        text: "Tư liệu đề cập đến những thắng lợi tiêu biểu của quân dân miền Nam Việt Nam trong cuộc kháng chiến chống Mỹ cứu nước.",
+                        correct: true
+                    },
+                    {
+                        id: "b",
+                        text: "Các chiến lược chiến tranh của Mỹ đều bị đánh bại bởi các chiến dịch quân sự quy mô lớn của quân và dân miền Nam.",
+                        correct: false
+                    },
+                    {
+                        id: "c",
+                        text: "Mặt trận quân sự là mặt trận then chốt và quyết định đến thắng lợi cuối cùng của cuộc kháng chiến chống Mỹ cứu nước.",
+                        correct: true
+                    },
+                    {
+                        id: "d",
+                        text: "Với thắng lợi của Tổng tiến công và nổi dậy Xuân 1975, nhân dân Việt Nam đã hoàn thành nhiệm vụ \"đánh cho ngụy nhào\".",
+                        correct: true
+                    }
+                ]
+            },
+            {
+                id: 2,
+                question: "Cho đoạn tư liệu sau đây:",
+                document: "\"Chiến sự xảy ra ác liệt ở xã Thanh Thuỷ, Minh Tân, Thanh Đức... thuộc huyện Vị Xuyên, xã Bạch Đích, Phú Lũng thuộc huyện Yên Minh. Tại mặt trận Vị Xuyên đã có hơn một chục sư đoàn bộ binh luân phiên tham gia chiến đấu. Các đơn vị bộ đội chủ lực của Bộ và Quân khu cùng với bộ đội địa phương, dân quân tự vệ của tỉnh và nhân dân đã quyết tâm chiến đấu giành giật với địch từng chiến hào, từng điểm cao để giữ vững chủ quyền biên giới quốc gia... gần chục năm ròng, chưa khi nào Vị Xuyên ngớt tiếng pháo, đạn súng cối từ bên kia biên giới rót sang\".\n(Nguyễn Đức Huy, Hồi ức chiến tranh Vị Xuyên, NXB Thông tin và Truyền thông, Hà Nội, 2019, tr.67 – 68)",
+                subQuestions: [
+                    {
+                        id: "a",
+                        text: "Tư liệu đề cập đến diễn biến chính của cuộc chiến đấu bảo vệ biên giới phía Bắc từ năm 1975 đến năm 1979.",
+                        correct: false
+                    },
+                    {
+                        id: "b",
+                        text: "Tại biên giới phía Bắc, quân dân Việt Nam đã chiến đấu dũng cảm, kiên cường, bảo vệ vững chắc chủ quyền quốc gia.",
+                        correct: true
+                    },
+                    {
+                        id: "c",
+                        text: "Cuộc chiến đấu của quân dân Việt Nam tại biên giới phía Bắc đã buộc quân đội Trung Quốc đầu hàng và rút quân.",
+                        correct: false
+                    },
+                    {
+                        id: "d",
+                        text: "Các cuộc chiến đấu bảo vệ chủ quyền quốc gia sau năm 1975 đã góp phần thống nhất đất nước về lãnh thổ và nhà nước.",
+                        correct: false
+                    }
+                ]
+            },
+            {
+                id: 3,
+                question: "Cho đoạn tư liệu sau đây:",
+                document: "\"Chiến dịch Biên giới là chiến dịch lớn đầu tiên, có ý nghĩa chiến lược quan trọng được Trung ương Đảng và Chủ tịch Hồ Chí Minh hết sức quan tâm. Chủ tịch Hồ Chí Minh đã trực tiếp ra mặt trận cùng Bộ chỉ huy chiến dịch chỉ đạo trận đánh giành thắng lợi. Trong \"Lời kêu gọi về chiến dịch Cao - Bắc - Lạng\" ngày 2-9-1950, Chủ tịch Hồ Chí Minh đã chỉ rõ: \"Chiến dịch Cao - Bắc - Lạng rất quan trọng. Chúng ta quyết thắng trận này. Để thắng trận này, các chiến sĩ ở mặt trận ấy phải kiên quyết, dũng cảm trăm phần trăm, các chiến sĩ ở các khu, các mặt trận khác phải ra sức thi đua giết giặc lập công để hết sức tiêu diệt địch, kiềm chế địch, không cho chúng tiếp viện mặt trận Cao - Bắc - Lạng\".\nNguyễn Văn Nhật: Lịch sử Việt Nam, tập 11, (2017), NXB Khoa học xã hội, trang 580",
+                subQuestions: [
+                    {
+                        id: "a",
+                        text: "Tư liệu đề cập đến chiến dịch chủ động tấn công lớn đầu tiên của quân dân Việt Nam trong cuộc kháng chiến chống Pháp.",
+                        correct: true
+                    },
+                    {
+                        id: "b",
+                        text: "Sau chiến dịch Việt Bắc 1947, đây là lần thứ hai, quân dân Việt Nam mở chiến dịch tiến công quân Pháp tại Việt Bắc.",
+                        correct: false
+                    },
+                    {
+                        id: "c",
+                        text: "Chiến dịch biên giới năm 1950 đã chứng minh sự đúng đắn trong đường lối kháng chiến và chỉ đạo chiến lược của Đảng.",
+                        correct: true
+                    },
+                    {
+                        id: "d",
+                        text: "Chiến dịch biên giới năm 1950 đã làm xoay chuyển cục diện chiến tranh, buộc Pháp phải thay đổi chiến lược chiến tranh mới.",
+                        correct: false
+                    }
+                ]
+            },
+            {
+                id: 4,
+                question: "Cho đoạn tư liệu sau đây:",
+                document: "\"Trên cơ sở chính sách đối ngoại mới, các hoạt động ngoại giao giai đoạn cuối thập niên 80, đầu thập niên 90 của thế ki XX đã tích cực \"phá thế bao vây, cấm vận\", và dần tham gia \"hoà nhập\" vào quan hệ quốc tế. Đặc biệt, \"vấn đề Campuchia\" được coi là chìa khoá quan trọng để giải toả các mối quan hệ khu vực và quốc tế khác của Việt Nam. Hai điều kiện và cũng là hai vấn đề gây tranh cãi khi giải quyết vấn đề Campuchia là loại bỏ lực lượng Khmer Đỏ và rút hết quân tình nguyện Việt Nam khỏi Campuchia.\"\nPhạm Đức Thuận: Giáo trình lịch sử ngoại giao Việt Nam, NXB Đại học sư phạm, 2022",
+                subQuestions: [
+                    {
+                        id: "a",
+                        text: "Tư liệu đề cập đến vai trò của các hoạt động đối ngoại trong giai đoạn đầu của công cuộc đổi mới đất nước ở Việt Nam.",
+                        correct: true
+                    },
+                    {
+                        id: "b",
+                        text: "Trong giai đoạn này, \"vấn đề Campuchia\" được coi là chìa khóa để giải tỏa các mối quan hệ của Việt Nam với khu vực.",
+                        correct: true
+                    },
+                    {
+                        id: "c",
+                        text: "\"Vấn đề Campuchia\" là việc Việt Nam đưa quân xâm lược Campuchia nhằm giúp nhân dân Campuchia giành độc lập.",
+                        correct: false
+                    },
+                    {
+                        id: "d",
+                        text: "Sau khi \"vấn đề Campuchia\" được giải quyết, Việt Nam đã hoàn toàn phá bỏ thế bao vây, cấm vận về mọi mặt.",
+                        correct: false
+                    }
+                ]
+            }
+        ];
+
+        // Biến toàn cục
+        let timeRemaining = 45 * 60; // 45 phút
+        let timerInterval;
+        let startTime;
+        let userAnswers = {
+            part1: {},
+            part2: {}
+        };
+        let isSubmitted = false;
+
+        // Tráo câu hỏi
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // Khởi tạo bài thi
+        function initExam() {
+            startTime = Date.now();
+            renderQuestions();
+            startTimer();
+        }
+
+        // Render câu hỏi
+        function renderQuestions() {
+            const content = document.getElementById('examContent');
+            let html = '';
+
+            // PHẦN 1
+            html += '<div class="section-title">PHẦN I: TRẮC NGHIỆM (24 câu - 6 điểm)</div>';
+            html += '<p style="margin: 0 0 20px 0; color: #6c757d; font-style: italic;">Mỗi câu hỏi chỉ chọn một phương án đúng</p>';
+            
+            const shuffledPart1 = shuffleArray(part1Questions);
+            shuffledPart1.forEach((q, index) => {
+                html += `<div class="question">
+                    <div class="question-header">
+                        <div class="question-number">Câu ${index + 1}</div>
+                        <div class="question-text">${q.question}</div>
+                    </div>`;
+                
+                if (q.document) {
+                    html += `<div class="document-text">${q.document.replace(/\n/g, '<br>')}</div>`;
+                }
+                
+                html += '<div class="options">';
+                q.options.forEach((opt, optIndex) => {
+                    html += `<label class="option" onclick="selectOption(this)">
+                        <input type="radio" name="p1_q${q.id}" value="${optIndex}" onchange="updateProgress()">
+                        <span>${String.fromCharCode(65 + optIndex)}. ${opt}</span>
+                    </label>`;
+                });
+                html += '</div></div>';
+            });
+
+            // PHẦN 2
+            html += '<div class="section-title">PHẦN II: ĐÚNG/SAI (4 câu - 4 điểm)</div>';
+            html += '<p style="margin: 0 0 20px 0; color: #6c757d; font-style: italic;">Trong mỗi ý a), b), c), d) ở mỗi câu, chọn đúng hoặc sai</p>';
+            
+            const shuffledPart2 = shuffleArray(part2Questions);
+            shuffledPart2.forEach((q, index) => {
+                html += `<div class="question">
+                    <div class="question-header">
+                        <div class="question-number">Câu ${index + 1}</div>
+                        <div class="question-text">${q.question}</div>
+                    </div>`;
+                
+                if (q.document) {
+                    html += `<div class="document-text">${q.document.replace(/\n/g, '<br>')}</div>`;
+                }
+                
+                q.subQuestions.forEach(sub => {
+                    html += `<div style="margin: 15px 0; padding: 15px; background: white; border-radius: 8px;">
+                        <div style="margin-bottom: 10px; font-weight: 500;">${sub.id}) ${sub.text}</div>
+                        <div class="options">
+                            <label class="option" onclick="selectOption(this)">
+                                <input type="checkbox" name="p2_q${q.id}_${sub.id}" value="true" onchange="updateProgress()">
+                                <span>Đúng</span>
+                            </label>
+                            <label class="option" onclick="selectOption(this)">
+                                <input type="checkbox" name="p2_q${q.id}_${sub.id}" value="false" onchange="updateProgress()">
+                                <span>Sai</span>
+                            </label>
+                        </div>
+                    </div>`;
+                });
+                html += '</div>';
+            });
+
+            content.innerHTML = html;
+        }
+
+        // Chọn đáp án
+        function selectOption(label) {
+            const input = label.querySelector('input');
+            const isCheckbox = input.type === 'checkbox';
+            
+            if (!isCheckbox) {
+                // Radio: bỏ selected khỏi tất cả options cùng nhóm
+                const parent = label.closest('.options');
+                parent.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                label.classList.add('selected');
+            } else {
+                // Checkbox: chỉ cho phép chọn 1 trong 2
+                const parent = label.closest('.options');
+                const checkboxes = parent.querySelectorAll('input[type="checkbox"]');
+                checkboxes.forEach(cb => {
+                    if (cb !== input) cb.checked = false;
+                    cb.closest('.option').classList.remove('selected');
+                });
+                if (input.checked) {
+                    label.classList.add('selected');
+                }
+            }
+        }
+
+        // Cập nhật tiến độ
+        function updateProgress() {
+            const totalQuestions = 28;
+            let answered = 0;
+
+            // Đếm PHẦN 1
+            part1Questions.forEach(q => {
+                const selected = document.querySelector(`input[name="p1_q${q.id}"]:checked`);
+                if (selected) answered++;
+            });
+
+            // Đếm PHẦN 2
+            part2Questions.forEach(q => {
+                q.subQuestions.forEach(sub => {
+                    const selected = document.querySelector(`input[name="p2_q${q.id}_${sub.id}"]:checked`);
+                    if (selected) answered++;
+                });
+            });
+
+            document.getElementById('answered').textContent = `${answered}/${totalQuestions}`;
+        }
+
+        // Đồng hồ đếm ngược
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    autoSubmit();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            const timerElement = document.getElementById('timer');
+            timerElement.textContent = display;
+
+            if (timeRemaining <= 300) { // 5 phút cuối
+                timerElement.classList.add('warning');
+            }
+        }
+
+        // Tự động nộp bài khi hết giờ
+        function autoSubmit() {
+            if (!isSubmitted) {
+                alert('⏰ Hết thời gian làm bài! Hệ thống sẽ tự động nộp bài.');
+                submitExam();
+            }
+        }
+
+        // Nộp bài
+        function submitExam() {
+            if (isSubmitted) return;
+
+            if (!confirm('Bạn có chắc chắn muốn nộp bài?')) return;
+
+            isSubmitted = true;
+            clearInterval(timerInterval);
+
+            // Lưu câu trả lời
+            collectAnswers();
+
+            // Tính điểm
+            const score = calculateScore();
+
+            // Hiển thị kết quả
+            showResult(score);
+
+            // Vô hiệu hóa các input
+            document.querySelectorAll('input').forEach(input => input.disabled = true);
+            document.getElementById('submitBtn').disabled = true;
+        }
+
+        // Thu thập câu trả lời
+        function collectAnswers() {
+            // PHẦN 1
+            part1Questions.forEach(q => {
+                const selected = document.querySelector(`input[name="p1_q${q.id}"]:checked`);
+                if (selected) {
+                    userAnswers.part1[q.id] = parseInt(selected.value);
+                }
+            });
+
+            // PHẦN 2
+            part2Questions.forEach(q => {
+                userAnswers.part2[q.id] = {};
+                q.subQuestions.forEach(sub => {
+                    const selected = document.querySelector(`input[name="p2_q${q.id}_${sub.id}"]:checked`);
+                    if (selected) {
+                        userAnswers.part2[q.id][sub.id] = selected.value === 'true';
+                    }
+                });
+            });
+        }
+
+        // Tính điểm
+        function calculateScore() {
+            let part1Score = 0;
+            let part2Score = 0;
+            let correctCount = 0;
+            let incorrectCount = 0;
+
+            // Chấm PHẦN 1 (0.25đ/câu)
+            part1Questions.forEach(q => {
+                if (userAnswers.part1[q.id] === q.correct) {
+                    part1Score += 0.25;
+                    correctCount++;
+                } else if (userAnswers.part1[q.id] !== undefined) {
+                    incorrectCount++;
+                }
+            });
+
+            // Chấm PHẦN 2 (1đ/câu, theo thang điểm)
+            part2Questions.forEach(q => {
+                let correctSubs = 0;
+                let totalSubs = q.subQuestions.length;
+
+                q.subQuestions.forEach(sub => {
+                    const userAnswer = userAnswers.part2[q.id]?.[sub.id];
+                    if (userAnswer === sub.correct) {
+                        correctSubs++;
+                    }
+                });
+
+                // Tính điểm theo số ý đúng
+                if (correctSubs === 1) part2Score += 0.1;
+                else if (correctSubs === 2) part2Score += 0.25;
+                else if (correctSubs === 3) part2Score += 0.5;
+                else if (correctSubs === 4) part2Score += 1.0;
+
+                if (correctSubs === totalSubs) correctCount++;
+                else if (correctSubs > 0) correctCount += 0.5;
+                else incorrectCount++;
+            });
+
+            return {
+                total: Math.round((part1Score + part2Score) * 100) / 100,
+                part1: Math.round(part1Score * 100) / 100,
+                part2: Math.round(part2Score * 100) / 100,
+                correctCount: Math.round(correctCount),
+                incorrectCount: Math.round(incorrectCount)
+            };
+        }
+
+        // Hiển thị kết quả
+        function showResult(score) {
+            const timeSpent = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(timeSpent / 60);
+            const seconds = timeSpent % 60;
+
+            document.getElementById('resultScore').textContent = `${score.total}/10`;
+            document.getElementById('correctCount').textContent = `${score.correctCount} câu`;
+            document.getElementById('incorrectCount').textContent = `${score.incorrectCount} câu`;
+            document.getElementById('timeSpent').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+            // Icon và title theo điểm
+            let icon = '🎉';
+            let title = 'Xuất sắc!';
+            if (score.total < 5) {
+                icon = '📚';
+                title = 'Cần cố gắng thêm!';
+            } else if (score.total < 7) {
+                icon = '👍';
+                title = 'Khá tốt!';
+            } else if (score.total < 9) {
+                icon = '🌟';
+                title = 'Rất tốt!';
+            }
+
+            document.getElementById('resultIcon').textContent = icon;
+            document.getElementById('resultTitle').textContent = title;
+
+            document.getElementById('resultModal').style.display = 'flex';
+        }
+
+        // Xem đáp án
+        function viewAnswers() {
+            document.getElementById('resultModal').style.display = 'none';
+            
+            // Highlight đáp án đúng/sai
+            part1Questions.forEach(q => {
+                const options = document.querySelectorAll(`input[name="p1_q${q.id}"]`);
+                options.forEach((input, index) => {
+                    const label = input.closest('.option');
+                    if (index === q.correct) {
+                        label.classList.add('correct');
+                    } else if (userAnswers.part1[q.id] === index) {
+                        label.classList.add('incorrect');
+                    }
+                });
+            });
+
+            part2Questions.forEach(q => {
+                q.subQuestions.forEach(sub => {
+                    const inputs = document.querySelectorAll(`input[name="p2_q${q.id}_${sub.id}"]`);
+                    inputs.forEach(input => {
+                        const label = input.closest('.option');
+                        const isCorrectAnswer = (input.value === 'true') === sub.correct;
+                        const userSelected = userAnswers.part2[q.id]?.[sub.id] === (input.value === 'true');
+                        
+                        if (isCorrectAnswer) {
+                            label.classList.add('correct');
+                        } else if (userSelected) {
+                            label.classList.add('incorrect');
+                        }
+                    });
+                });
+            });
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Làm lại
+        function retryExam() {
+            location.reload();
+        }
+
+        // Khởi động
+        window.onload = initExam;
+    </script>
+</body>
+</html>
